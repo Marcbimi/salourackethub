@@ -1,4 +1,4 @@
-(()=>{const $=s=>document.querySelectorAll(s),id=x=>document.getElementById(x);
+(()=>{const guion=document.currentScript&&document.currentScript.src,$=s=>document.querySelectorAll(s),id=x=>document.getElementById(x);
 const nav=id('menu'),bu=document.querySelector('.burger'),dds=[...$('.dd')];
 const cierra=x=>dds.forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded',false)}});
 bu.onclick=()=>{cierra();bu.setAttribute('aria-expanded',nav.classList.toggle('open'))};
@@ -31,4 +31,6 @@ $('.cartel').forEach(a=>a.addEventListener('click',e=>{if(!window.HTMLDialogElem
 // Calendario: filtros por deporte y por club
 $('.filtros').forEach(f=>{f.hidden=false;let d='';const s=f.querySelector('select'),bs=[...f.querySelectorAll('button[data-f]')],go=()=>{let n=0;$('.agenda li').forEach(l=>{const v=(!d||l.dataset.d===d||l.dataset.d==='ambos')&&(!s.value||l.dataset.q===s.value);l.hidden=!v;n+=v});$('.mes').forEach(m=>m.hidden=!m.querySelector('li:not([hidden])'));$('.nada').forEach(x=>x.hidden=n>0)};
 bs.forEach(b=>b.addEventListener('click',()=>{d=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));go()}));s.addEventListener('change',go)});
+// Pantalla propia cuando no hay internet
+if('serviceWorker' in navigator&&window.isSecureContext&&guion)navigator.serviceWorker.register(new URL('sw.js',guion)).catch(()=>{});
 })();
